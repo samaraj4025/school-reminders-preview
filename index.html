@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Reminders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-900: #1E3A8A;
+    --blue-600: #2563EB;
+    --blue-100: #DBEAFE;
+    --blue-50: #EFF6FF;
+    --white: #FFFFFF;
+    --gray-500: #6B7280;
+    --gray-300: #CBD5E1;
+    --border: #E5E7EB;
+  }
+  * { box-sizing: border-box; font-family: 'Lora', serif; }
+  body {
+    margin: 0;
+    background: #E9EEF6;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 16px;
+  }
+  .phone {
+    width: 380px;
+    min-height: 720px;
+    background: var(--blue-50);
+    border-radius: 28px;
+    box-shadow: 0 20px 50px rgba(30,58,138,0.25);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 8px solid #0F172A;
+  }
+  .screen { flex: 1; display: none; flex-direction: column; }
+  .screen.active { display: flex; }
+
+  /* Login */
+  #login-screen {
+    justify-content: center;
+    align-items: center;
+    padding: 40px 28px;
+    background: var(--white);
+    height: 100%;
+  }
+  .app-title { color: var(--blue-900); font-weight: 700; font-size: 26px; margin: 0 0 4px; text-align: center; }
+  .tagline { color: var(--gray-500); font-size: 14px; margin: 0 0 28px; text-align: center; }
+  .input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--gray-300);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-family: 'Lora', serif;
+  }
+  .btn-primary {
+    background: var(--blue-600);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    width: 100%;
+    font-family: 'Lora', serif;
+    transition: background 0.15s;
+  }
+  .btn-primary:hover { background: var(--blue-900); }
+  .divider { display: flex; align-items: center; margin: 18px 0; color: #9CA3AF; }
+  .divider .line { flex: 1; height: 1px; background: var(--border); }
+  .divider span { margin: 0 10px; font-size: 12px; }
+  .btn-google {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--gray-300);
+    background: var(--white);
+    color: #1F2937;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: 'Lora', serif;
+  }
+  .btn-google:hover { background: #F9FAFB; }
+  .login-error { color: #DC2626; font-size: 13px; margin: -4px 0 12px; text-align: left; width: 100%; display: none; }
+  .login-form { width: 100%; }
+
+  /* App shell */
+  #app-shell { height: 100%; }
+  .topbar {
+    background: var(--blue-900);
+    color: white;
+    padding: 18px 20px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .topbar h1 { font-size: 17px; margin: 0; font-weight: 700; }
+  .logout-link { color: var(--blue-100); font-size: 12px; background: none; border: none; cursor: pointer; font-family: 'Lora', serif; text-decoration: underline; }
+  .content { flex: 1; overflow-y: auto; padding: 18px 18px 8px; }
+  .section-title { color: var(--blue-900); font-size: 18px; font-weight: 700; margin: 0 0 14px; }
+  .card { background: var(--white); border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 12px; }
+  .card strong { color: #1F2937; font-size: 15px; }
+  .card p { color: var(--gray-500); margin: 6px 0 8px; font-size: 13.5px; }
+  .card .due { font-size: 12.5px; color: var(--blue-600); font-weight: 600; }
+  .card .check { float: right; }
+  .empty { color: var(--gray-500); font-size: 14px; text-align: center; padding: 30px 10px; }
+
+  .update-card h3 { color: var(--blue-600); margin: 0 0 8px; font-size: 15px; }
+  .update-card p { color: #374151; margin: 0; font-size: 14px; line-height: 1.5; }
+  .update-date { color: var(--gray-500); font-size: 12.5px; margin-bottom: 16px; }
+
+  /* Add reminder form */
+  textarea.input { resize: none; font-family: 'Lora', serif; }
+
+  .tab-bar {
+    display: flex;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+  }
+  .tab-bar button {
+    flex: 1;
+    padding: 12px 0 10px;
+    border: none;
+    background: none;
+    color: var(--gray-500);
+    font-family: 'Lora', serif;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .tab-bar button .icon { font-size: 18px; }
+  .tab-bar button.active { color: var(--blue-600); font-weight: 600; }
+  .tab-bar button.active .icon { filter: none; }
+
+  .toast {
+    position: absolute;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--blue-900);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="phone" style="position: relative;">
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="screen active">
+    <div class="app-title">School Reminders 🏆</div>
+    <div class="tagline">Your reminders, safely in one place.</div>
+
+    <div class="login-form">
+      <div class="login-error" id="login-error">Incorrect email or password.</div>
+      <input class="input" type="email" id="email" placeholder="Email" value="ms.rivera@example.edu">
+      <input class="input" type="password" id="password" placeholder="Password" value="••••••••">
+      <button class="btn-primary" onclick="login()">Log In</button>
+
+      <div class="divider"><div class="line"></div><span>or</span><div class="line"></div></div>
+
+      <button class="btn-google" onclick="login()">
+        <svg width="16" height="16" viewBox="0 0 48 48">
+          <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.9 32.4 29.4 35.5 24 35.5c-6.9 0-12.5-5.6-12.5-12.5S17.1 10.5 24 10.5c3.1 0 5.9 1.1 8.1 3l6-6C34.6 4.1 29.6 2 24 2 11.9 2 2 11.9 2 24s9.9 22 22 22 22-9.9 22-22c0-1.3-.1-2.7-.4-3.5z"/>
+          <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16 19 13.5 24 13.5c3.1 0 5.9 1.1 8.1 3l6-6C34.6 6.1 29.6 4 24 4 15.6 4 8.4 8.7 6.3 14.7z"/>
+          <path fill="#4CAF50" d="M24 44c5.4 0 10.3-1.8 14.1-5l-6.5-5.3C29.6 35.4 26.9 36.5 24 36.5c-5.4 0-9.9-3.1-11.4-7.6l-6.6 5.1C8.4 39.3 15.6 44 24 44z"/>
+          <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.7 2.1-2.1 3.9-3.8 5.2l6.5 5.3C40.9 36.3 44 30.7 44 24c0-1.3-.1-2.7-.4-3.5z"/>
+        </svg>
+        Continue with Google
+      </button>
+    </div>
+  </div>
+
+  <!-- APP SHELL -->
+  <div id="app-shell" class="screen">
+    <div class="topbar">
+      <h1>School Reminders 🏆</h1>
+      <button class="logout-link" onclick="logout()">Log out</button>
+    </div>
+
+    <!-- Reminders tab -->
+    <div class="content tab-content" id="tab-reminders">
+      <div class="section-title">My Reminders</div>
+      <div id="reminders-list"></div>
+    </div>
+
+    <!-- School Updates tab -->
+    <div class="content tab-content" id="tab-updates" style="display:none;">
+      <div class="section-title">School Updates</div>
+      <div class="update-date">Thursday, July 30</div>
+      <div class="card update-card">
+        <h3>🍽️ Today's Lunch</h3>
+        <p>Grilled chicken sandwich, garden salad, steamed green beans, and fresh fruit cup.</p>
+      </div>
+      <div class="card update-card">
+        <h3>📋 Principal's Message</h3>
+        <p>Reminder: report cards go home this Friday. Staff meeting moved to 3:30 PM in the library. Thank you all for a great first week back!</p>
+      </div>
+    </div>
+
+    <!-- Add tab -->
+    <div class="content tab-content" id="tab-add" style="display:none;">
+      <div class="section-title">New Reminder</div>
+      <input class="input" id="new-title" placeholder="Title">
+      <textarea class="input" id="new-notes" rows="3" placeholder="Notes"></textarea>
+      <input class="input" id="new-date" type="date">
+      <button class="btn-primary" onclick="addReminder()">Save Reminder</button>
+    </div>
+
+    <div class="tab-bar">
+      <button class="active" id="tabbtn-reminders" onclick="showTab('reminders')">
+        <span class="icon">📝</span> My Reminders
+      </button>
+      <button id="tabbtn-updates" onclick="showTab('updates')">
+        <span class="icon">🏫</span> School Updates
+      </button>
+      <button id="tabbtn-add" onclick="showTab('add')">
+        <span class="icon">➕</span> Add
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Reminder saved</div>
+</div>
+
+<script>
+  let reminders = [
+    { title: "Submit field trip permission slips", notes: "Collect from all students before Friday", dueDate: "2026-08-01" },
+    { title: "Parent-teacher conferences", notes: "Prep folders for 3rd period", dueDate: "2026-08-05" },
+    { title: "Order art supplies", notes: "Construction paper and glue sticks running low", dueDate: "2026-08-03" },
+  ];
+
+  function login() {
+    document.getElementById('login-error').style.display = 'none';
+    document.getElementById('login-screen').classList.remove('active');
+    document.getElementById('app-shell').classList.add('active');
+    renderReminders();
+  }
+
+  function logout() {
+    document.getElementById('app-shell').classList.remove('active');
+    document.getElementById('login-screen').classList.add('active');
+    showTab('reminders');
+  }
+
+  function showTab(name) {
+    ['reminders', 'updates', 'add'].forEach(t => {
+      document.getElementById('tab-' + t).style.display = (t === name) ? 'block' : 'none';
+      document.getElementById('tabbtn-' + t).classList.toggle('active', t === name);
+    });
+  }
+
+  function renderReminders() {
+    const list = document.getElementById('reminders-list');
+    if (reminders.length === 0) {
+      list.innerHTML = '<div class="empty">No reminders yet. Tap "Add" to create one.</div>';
+      return;
+    }
+    list.innerHTML = reminders.map(r => `
+      <div class="card">
+        <strong>${escapeHtml(r.title)}</strong>
+        <p>${escapeHtml(r.notes || '')}</p>
+        <span class="due">${r.dueDate ? formatDate(r.dueDate) : ''}</span>
+      </div>
+    `).join('');
+  }
+
+  function addReminder() {
+    const title = document.getElementById('new-title').value.trim();
+    const notes = document.getElementById('new-notes').value.trim();
+    const dueDate = document.getElementById('new-date').value;
+    if (!title) { document.getElementById('new-title').focus(); return; }
+    reminders.unshift({ title, notes, dueDate });
+    document.getElementById('new-title').value = '';
+    document.getElementById('new-notes').value = '';
+    document.getElementById('new-date').value = '';
+    renderReminders();
+    showTab('reminders');
+    showToast('Reminder saved');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 1800);
+  }
+
+  function formatDate(iso) {
+    const d = new Date(iso + 'T00:00:00');
+    return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+</script>
+
+</body>
+</html>
