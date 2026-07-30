@@ -41,13 +41,14 @@
   .screen { flex: 1; display: none; flex-direction: column; }
   .screen.active { display: flex; }
 
-  /* Login */
-  #login-screen {
+  /* Login + School select (centered full screens) */
+  .center-screen {
     justify-content: center;
     align-items: center;
     padding: 40px 28px;
     background: var(--white);
     height: 100%;
+    text-align: center;
   }
   .app-title { color: var(--blue-900); font-weight: 700; font-size: 26px; margin: 0 0 4px; text-align: center; }
   .tagline { color: var(--gray-500); font-size: 14px; margin: 0 0 28px; text-align: center; }
@@ -59,7 +60,10 @@
     margin-bottom: 12px;
     font-size: 14px;
     font-family: 'Lora', serif;
+    background: var(--white);
+    color: #1F2937;
   }
+  select.input { appearance: auto; }
   .btn-primary {
     background: var(--blue-600);
     color: white;
@@ -95,7 +99,7 @@
   }
   .btn-google:hover { background: #F9FAFB; }
   .login-error { color: #DC2626; font-size: 13px; margin: -4px 0 12px; text-align: left; width: 100%; display: none; }
-  .login-form { width: 100%; }
+  .login-form, .school-form { width: 100%; }
 
   /* App shell */
   #app-shell { height: 100%; }
@@ -105,17 +109,17 @@
     padding: 18px 20px 14px;
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
   }
   .topbar h1 { font-size: 17px; margin: 0; font-weight: 700; }
-  .logout-link { color: var(--blue-100); font-size: 12px; background: none; border: none; cursor: pointer; font-family: 'Lora', serif; text-decoration: underline; }
+  .topbar-sub { font-size: 12px; color: var(--blue-100); margin-top: 3px; }
+  .logout-link { color: var(--blue-100); font-size: 12px; background: none; border: none; cursor: pointer; font-family: 'Lora', serif; text-decoration: underline; padding: 0; }
   .content { flex: 1; overflow-y: auto; padding: 18px 18px 8px; }
   .section-title { color: var(--blue-900); font-size: 18px; font-weight: 700; margin: 0 0 14px; }
   .card { background: var(--white); border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 12px; }
   .card strong { color: #1F2937; font-size: 15px; }
   .card p { color: var(--gray-500); margin: 6px 0 8px; font-size: 13.5px; }
   .card .due { font-size: 12.5px; color: var(--blue-600); font-weight: 600; }
-  .card .check { float: right; }
   .empty { color: var(--gray-500); font-size: 14px; text-align: center; padding: 30px 10px; }
 
   .update-card h3 { color: var(--blue-600); margin: 0 0 8px; font-size: 15px; }
@@ -125,6 +129,19 @@
   /* Add reminder form */
   textarea.input { resize: none; font-family: 'Lora', serif; }
 
+  /* Calendar */
+  .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .cal-header span { font-weight: 700; color: var(--blue-900); font-size: 15px; }
+  .cal-nav { background: none; border: none; font-size: 20px; color: var(--blue-600); cursor: pointer; padding: 0 10px; font-family: 'Lora', serif; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 18px; }
+  .cal-dow { text-align: center; font-size: 11px; color: var(--gray-500); font-weight: 600; padding-bottom: 4px; }
+  .cal-cell { position: relative; text-align: center; padding: 9px 0; border-radius: 8px; font-size: 13px; cursor: pointer; background: var(--white); color: #1F2937; }
+  .cal-cell.empty-cell { background: none; cursor: default; }
+  .cal-cell.today { background: var(--blue-100); font-weight: 700; color: var(--blue-900); }
+  .cal-cell.selected { outline: 2px solid var(--blue-600); }
+  .cal-cell .dot { position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; border-radius: 50%; background: var(--blue-600); }
+  .cal-day-label { font-weight: 700; color: var(--blue-900); margin-bottom: 8px; font-size: 14px; }
+
   .tab-bar {
     display: flex;
     background: var(--white);
@@ -132,21 +149,20 @@
   }
   .tab-bar button {
     flex: 1;
-    padding: 12px 0 10px;
+    padding: 10px 0 9px;
     border: none;
     background: none;
     color: var(--gray-500);
     font-family: 'Lora', serif;
-    font-size: 12px;
+    font-size: 10.5px;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 3px;
   }
-  .tab-bar button .icon { font-size: 18px; }
+  .tab-bar button .icon { font-size: 17px; }
   .tab-bar button.active { color: var(--blue-600); font-weight: 600; }
-  .tab-bar button.active .icon { filter: none; }
 
   .toast {
     position: absolute;
@@ -171,33 +187,56 @@
 
   <!-- LOGIN SCREEN -->
   <div id="login-screen" class="screen active">
-    <div class="app-title">School Reminders 🏆</div>
-    <div class="tagline">Your reminders, safely in one place.</div>
+    <div class="center-screen">
+      <div class="app-title">School Reminders 🏆</div>
+      <div class="tagline">Your reminders, safely in one place.</div>
 
-    <div class="login-form">
-      <div class="login-error" id="login-error">Incorrect email or password.</div>
-      <input class="input" type="email" id="email" placeholder="Email" value="ms.rivera@example.edu">
-      <input class="input" type="password" id="password" placeholder="Password" value="••••••••">
-      <button class="btn-primary" onclick="login()">Log In</button>
+      <div class="login-form">
+        <div class="login-error" id="login-error">Incorrect email or password.</div>
+        <input class="input" type="email" id="email" placeholder="Email" value="ms.rivera@example.edu">
+        <input class="input" type="password" id="password" placeholder="Password" value="••••••••">
+        <button class="btn-primary" onclick="login()">Log In</button>
 
-      <div class="divider"><div class="line"></div><span>or</span><div class="line"></div></div>
+        <div class="divider"><div class="line"></div><span>or</span><div class="line"></div></div>
 
-      <button class="btn-google" onclick="login()">
-        <svg width="16" height="16" viewBox="0 0 48 48">
-          <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.9 32.4 29.4 35.5 24 35.5c-6.9 0-12.5-5.6-12.5-12.5S17.1 10.5 24 10.5c3.1 0 5.9 1.1 8.1 3l6-6C34.6 4.1 29.6 2 24 2 11.9 2 2 11.9 2 24s9.9 22 22 22 22-9.9 22-22c0-1.3-.1-2.7-.4-3.5z"/>
-          <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16 19 13.5 24 13.5c3.1 0 5.9 1.1 8.1 3l6-6C34.6 6.1 29.6 4 24 4 15.6 4 8.4 8.7 6.3 14.7z"/>
-          <path fill="#4CAF50" d="M24 44c5.4 0 10.3-1.8 14.1-5l-6.5-5.3C29.6 35.4 26.9 36.5 24 36.5c-5.4 0-9.9-3.1-11.4-7.6l-6.6 5.1C8.4 39.3 15.6 44 24 44z"/>
-          <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.7 2.1-2.1 3.9-3.8 5.2l6.5 5.3C40.9 36.3 44 30.7 44 24c0-1.3-.1-2.7-.4-3.5z"/>
-        </svg>
-        Continue with Google
-      </button>
+        <button class="btn-google" onclick="login()">
+          <svg width="16" height="16" viewBox="0 0 48 48">
+            <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.9 32.4 29.4 35.5 24 35.5c-6.9 0-12.5-5.6-12.5-12.5S17.1 10.5 24 10.5c3.1 0 5.9 1.1 8.1 3l6-6C34.6 4.1 29.6 2 24 2 11.9 2 2 11.9 2 24s9.9 22 22 22 22-9.9 22-22c0-1.3-.1-2.7-.4-3.5z"/>
+            <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16 19 13.5 24 13.5c3.1 0 5.9 1.1 8.1 3l6-6C34.6 6.1 29.6 4 24 4 15.6 4 8.4 8.7 6.3 14.7z"/>
+            <path fill="#4CAF50" d="M24 44c5.4 0 10.3-1.8 14.1-5l-6.5-5.3C29.6 35.4 26.9 36.5 24 36.5c-5.4 0-9.9-3.1-11.4-7.6l-6.6 5.1C8.4 39.3 15.6 44 24 44z"/>
+            <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.7 2.1-2.1 3.9-3.8 5.2l6.5 5.3C40.9 36.3 44 30.7 44 24c0-1.3-.1-2.7-.4-3.5z"/>
+          </svg>
+          Continue with Google
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCHOOL SELECT SCREEN -->
+  <div id="school-select-screen" class="screen">
+    <div class="center-screen">
+      <div class="app-title" style="font-size:22px;">Which school are you at?</div>
+      <div class="tagline">We'll show the right lunch menu and principal notes for your school.</div>
+
+      <div class="school-form">
+        <select class="input" id="school-select">
+          <option>Lincoln Elementary School</option>
+          <option>Washington Middle School</option>
+          <option>Roosevelt High School</option>
+          <option>Kennedy Academy</option>
+        </select>
+        <button class="btn-primary" onclick="continueToApp()">Continue</button>
+      </div>
     </div>
   </div>
 
   <!-- APP SHELL -->
   <div id="app-shell" class="screen">
     <div class="topbar">
-      <h1>School Reminders 🏆</h1>
+      <div>
+        <h1>School Reminders 🏆</h1>
+        <div class="topbar-sub" id="school-name-label"></div>
+      </div>
       <button class="logout-link" onclick="logout()">Log out</button>
     </div>
 
@@ -207,18 +246,31 @@
       <div id="reminders-list"></div>
     </div>
 
+    <!-- Calendar tab -->
+    <div class="content tab-content" id="tab-calendar" style="display:none;">
+      <div class="section-title">Calendar</div>
+      <div class="cal-header">
+        <button class="cal-nav" onclick="changeMonth(-1)">‹</button>
+        <span id="cal-month-label"></span>
+        <button class="cal-nav" onclick="changeMonth(1)">›</button>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div id="cal-day-reminders"></div>
+    </div>
+
     <!-- School Updates tab -->
     <div class="content tab-content" id="tab-updates" style="display:none;">
       <div class="section-title">School Updates</div>
-      <div class="update-date">Thursday, July 30</div>
+      <div class="update-date" id="update-date"></div>
       <div class="card update-card">
         <h3>🍽️ Today's Lunch</h3>
-        <p>Grilled chicken sandwich, garden salad, steamed green beans, and fresh fruit cup.</p>
+        <p id="update-lunch"></p>
       </div>
       <div class="card update-card">
         <h3>📋 Principal's Message</h3>
-        <p>Reminder: report cards go home this Friday. Staff meeting moved to 3:30 PM in the library. Thank you all for a great first week back!</p>
+        <p id="update-principal"></p>
       </div>
+      <button class="logout-link" onclick="changeSchool()">Not your school? Change it</button>
     </div>
 
     <!-- Add tab -->
@@ -232,10 +284,13 @@
 
     <div class="tab-bar">
       <button class="active" id="tabbtn-reminders" onclick="showTab('reminders')">
-        <span class="icon">📝</span> My Reminders
+        <span class="icon">📝</span> Reminders
+      </button>
+      <button id="tabbtn-calendar" onclick="showTab('calendar')">
+        <span class="icon">📅</span> Calendar
       </button>
       <button id="tabbtn-updates" onclick="showTab('updates')">
-        <span class="icon">🏫</span> School Updates
+        <span class="icon">🏫</span> Updates
       </button>
       <button id="tabbtn-add" onclick="showTab('add')">
         <span class="icon">➕</span> Add
@@ -247,17 +302,66 @@
 </div>
 
 <script>
+  const schoolData = {
+    "Lincoln Elementary School": {
+      lunch: "Cheese pizza, side salad, apple slices, and milk.",
+      principal: "Welcome back, everyone! Early dismissal is at 1:15 PM this Friday for staff development.",
+    },
+    "Washington Middle School": {
+      lunch: "Turkey chili, cornbread, steamed broccoli, and a fruit cup.",
+      principal: "Report cards go home Friday. 7th grade field trip permission slips are due Wednesday.",
+    },
+    "Roosevelt High School": {
+      lunch: "Chicken caesar wrap, sweet potato fries, and fresh fruit.",
+      principal: "Staff meeting moved to 3:30 PM in the library. Thank you for a great first week back!",
+    },
+    "Kennedy Academy": {
+      lunch: "Veggie burger, oven-baked fries, and a mixed greens salad.",
+      principal: "Picture day is next Tuesday. Please remind students to wear their uniform polos.",
+    },
+  };
+
+  let selectedSchool = null;
+  let calendarViewDate = new Date();
+  let selectedCalDate = null;
+
+  function formatISO(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function addDays(base, n) {
+    const d = new Date(base);
+    d.setDate(d.getDate() + n);
+    return formatISO(d);
+  }
+
   let reminders = [
-    { title: "Submit field trip permission slips", notes: "Collect from all students before Friday", dueDate: "2026-08-01" },
-    { title: "Parent-teacher conferences", notes: "Prep folders for 3rd period", dueDate: "2026-08-05" },
-    { title: "Order art supplies", notes: "Construction paper and glue sticks running low", dueDate: "2026-08-03" },
+    { title: "Submit field trip permission slips", notes: "Collect from all students before Friday", dueDate: addDays(new Date(), 2) },
+    { title: "Parent-teacher conferences", notes: "Prep folders for 3rd period", dueDate: addDays(new Date(), 6) },
+    { title: "Order art supplies", notes: "Construction paper and glue sticks running low", dueDate: addDays(new Date(), 4) },
   ];
 
   function login() {
     document.getElementById('login-error').style.display = 'none';
     document.getElementById('login-screen').classList.remove('active');
+    document.getElementById('school-select-screen').classList.add('active');
+  }
+
+  function continueToApp() {
+    selectedSchool = document.getElementById('school-select').value;
+    document.getElementById('school-select-screen').classList.remove('active');
     document.getElementById('app-shell').classList.add('active');
+    document.getElementById('school-name-label').textContent = selectedSchool;
     renderReminders();
+    renderSchoolUpdates();
+    calendarViewDate = new Date();
+    renderCalendar();
+    showTab('reminders');
+  }
+
+  function changeSchool() {
+    document.getElementById('app-shell').classList.remove('active');
+    document.getElementById('school-select-screen').classList.add('active');
   }
 
   function logout() {
@@ -267,10 +371,11 @@
   }
 
   function showTab(name) {
-    ['reminders', 'updates', 'add'].forEach(t => {
+    ['reminders', 'calendar', 'updates', 'add'].forEach(t => {
       document.getElementById('tab-' + t).style.display = (t === name) ? 'block' : 'none';
       document.getElementById('tabbtn-' + t).classList.toggle('active', t === name);
     });
+    if (name === 'calendar') renderCalendar();
   }
 
   function renderReminders() {
@@ -279,13 +384,74 @@
       list.innerHTML = '<div class="empty">No reminders yet. Tap "Add" to create one.</div>';
       return;
     }
-    list.innerHTML = reminders.map(r => `
+    const sorted = [...reminders].sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || ''));
+    list.innerHTML = sorted.map(r => `
       <div class="card">
         <strong>${escapeHtml(r.title)}</strong>
         <p>${escapeHtml(r.notes || '')}</p>
         <span class="due">${r.dueDate ? formatDate(r.dueDate) : ''}</span>
       </div>
     `).join('');
+  }
+
+  function renderSchoolUpdates() {
+    const data = schoolData[selectedSchool] || { lunch: 'Not posted yet.', principal: 'No new announcements.' };
+    document.getElementById('update-lunch').textContent = data.lunch;
+    document.getElementById('update-principal').textContent = data.principal;
+    document.getElementById('update-date').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  }
+
+  function changeMonth(delta) {
+    calendarViewDate.setMonth(calendarViewDate.getMonth() + delta);
+    renderCalendar();
+  }
+
+  function renderCalendar() {
+    const year = calendarViewDate.getFullYear();
+    const month = calendarViewDate.getMonth();
+    document.getElementById('cal-month-label').textContent = calendarViewDate.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+
+    const firstDayIndex = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const todayStr = formatISO(new Date());
+
+    let html = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => `<div class="cal-dow">${d}</div>`).join('');
+    for (let i = 0; i < firstDayIndex; i++) {
+      html += '<div class="cal-cell empty-cell"></div>';
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateStr = formatISO(new Date(year, month, d));
+      const hasReminder = reminders.some(r => r.dueDate === dateStr);
+      const classes = ['cal-cell'];
+      if (dateStr === todayStr) classes.push('today');
+      if (dateStr === selectedCalDate) classes.push('selected');
+      html += `<div class="${classes.join(' ')}" onclick="selectCalDay('${dateStr}')">${d}${hasReminder ? '<span class="dot"></span>' : ''}</div>`;
+    }
+    document.getElementById('cal-grid').innerHTML = html;
+
+    if (selectedCalDate) {
+      showDayReminders(selectedCalDate);
+    } else {
+      document.getElementById('cal-day-reminders').innerHTML = '<div class="empty">Tap a date to see what\'s due.</div>';
+    }
+  }
+
+  function selectCalDay(dateStr) {
+    selectedCalDate = dateStr;
+    renderCalendar();
+  }
+
+  function showDayReminders(dateStr) {
+    const dayReminders = reminders.filter(r => r.dueDate === dateStr);
+    const box = document.getElementById('cal-day-reminders');
+    const label = new Date(dateStr + 'T00:00:00').toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+    if (dayReminders.length === 0) {
+      box.innerHTML = `<div class="cal-day-label">${label}</div><div class="empty">No reminders due.</div>`;
+    } else {
+      box.innerHTML = `<div class="cal-day-label">${label}</div>` + dayReminders.map(r => `
+        <div class="card"><strong>${escapeHtml(r.title)}</strong><p>${escapeHtml(r.notes || '')}</p></div>
+      `).join('');
+    }
   }
 
   function addReminder() {
@@ -298,6 +464,7 @@
     document.getElementById('new-notes').value = '';
     document.getElementById('new-date').value = '';
     renderReminders();
+    renderCalendar();
     showTab('reminders');
     showToast('Reminder saved');
   }
