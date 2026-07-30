@@ -251,12 +251,7 @@
       <div class="tagline">We'll show the right lunch menu, principal notes, and map for your school.</div>
 
       <div class="school-form">
-        <select class="input" id="school-select">
-          <option>Lincoln Elementary School</option>
-          <option>Washington Middle School</option>
-          <option>Roosevelt High School</option>
-          <option>Kennedy Academy</option>
-        </select>
+        <input class="input" type="text" id="school-input" placeholder="Type your school's name" autocomplete="off">
         <button class="btn-primary" onclick="continueToApp()">Continue</button>
       </div>
     </div>
@@ -335,11 +330,11 @@
       <div class="section-title">School Updates</div>
       <div class="update-date" id="update-date"></div>
       <div class="card update-card">
-        <h3>🍽️ Today's Lunch</h3>
+        <h3 id="update-lunch-title">🍽️ Today's Lunch</h3>
         <p id="update-lunch"></p>
       </div>
       <div class="card update-card">
-        <h3>📋 Principal's Message</h3>
+        <h3 id="update-principal-title">📋 Principal's Message</h3>
         <p id="update-principal"></p>
       </div>
       <button class="logout-link" onclick="changeSchool()">Not your school? Change it</button>
@@ -380,24 +375,8 @@
 </div>
 
 <script>
-  const schoolData = {
-    "Lincoln Elementary School": {
-      lunch: "Cheese pizza, side salad, apple slices, and milk.",
-      principal: "Welcome back, everyone! Early dismissal is at 1:15 PM this Friday for staff development.",
-    },
-    "Washington Middle School": {
-      lunch: "Turkey chili, cornbread, steamed broccoli, and a fruit cup.",
-      principal: "Report cards go home Friday. 7th grade field trip permission slips are due Wednesday.",
-    },
-    "Roosevelt High School": {
-      lunch: "Chicken caesar wrap, sweet potato fries, and fresh fruit.",
-      principal: "Staff meeting moved to 3:30 PM in the library. Thank you for a great first week back!",
-    },
-    "Kennedy Academy": {
-      lunch: "Veggie burger, oven-baked fries, and a mixed greens salad.",
-      principal: "Picture day is next Tuesday. Please remind students to wear their uniform polos.",
-    },
-  };
+  const sampleLunch = "Grilled chicken sandwich, garden salad, steamed green beans, and a fresh fruit cup.";
+  const samplePrincipal = "Report cards go home this Friday. Staff meeting moved to 3:30 PM in the library. Thanks for a great week!";
 
   let selectedSchool = null;
   let calendarViewDate = new Date();
@@ -426,7 +405,9 @@
   }
 
   function continueToApp() {
-    selectedSchool = document.getElementById('school-select').value;
+    const val = document.getElementById('school-input').value.trim();
+    if (!val) { document.getElementById('school-input').focus(); return; }
+    selectedSchool = val;
     document.getElementById('school-select-screen').classList.remove('active');
     document.getElementById('app-shell').classList.add('active');
     document.getElementById('school-name-label').textContent = selectedSchool;
@@ -439,6 +420,7 @@
   }
 
   function changeSchool() {
+    document.getElementById('school-input').value = selectedSchool || '';
     document.getElementById('app-shell').classList.remove('active');
     document.getElementById('school-select-screen').classList.add('active');
   }
@@ -475,9 +457,10 @@
   }
 
   function renderSchoolUpdates() {
-    const data = schoolData[selectedSchool] || { lunch: 'Not posted yet.', principal: 'No new announcements.' };
-    document.getElementById('update-lunch').textContent = data.lunch;
-    document.getElementById('update-principal').textContent = data.principal;
+    document.getElementById('update-lunch-title').textContent = `🍽️ Today's Lunch — ${selectedSchool}`;
+    document.getElementById('update-principal-title').textContent = `📋 Principal's Message — ${selectedSchool}`;
+    document.getElementById('update-lunch').textContent = sampleLunch;
+    document.getElementById('update-principal').textContent = samplePrincipal;
     document.getElementById('update-date').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
   }
 
