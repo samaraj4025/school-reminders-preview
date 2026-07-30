@@ -142,6 +142,38 @@
   .cal-cell .dot { position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; border-radius: 50%; background: var(--blue-600); }
   .cal-day-label { font-weight: 700; color: var(--blue-900); margin-bottom: 8px; font-size: 14px; }
 
+  /* Map */
+  .map-wrap { border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 12px; }
+  .map-caption { color: var(--gray-500); font-size: 12.5px; text-align: center; }
+
+  /* Calculator */
+  .calc-display {
+    background: var(--blue-900);
+    color: white;
+    font-size: 30px;
+    text-align: right;
+    padding: 20px 16px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    font-family: 'Lora', serif;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .calc-btn {
+    background: var(--white);
+    border: 1px solid var(--gray-300);
+    border-radius: 10px;
+    padding: 16px 0;
+    font-size: 17px;
+    cursor: pointer;
+    font-family: 'Lora', serif;
+    color: #1F2937;
+  }
+  .calc-btn.calc-op { background: var(--blue-100); color: var(--blue-900); font-weight: 600; }
+  .calc-btn.calc-equals { background: var(--blue-600); color: white; font-weight: 700; }
+  .calc-btn.calc-zero { grid-column: span 2; }
+
   .tab-bar {
     display: flex;
     background: var(--white);
@@ -149,19 +181,19 @@
   }
   .tab-bar button {
     flex: 1;
-    padding: 10px 0 9px;
+    padding: 8px 0 7px;
     border: none;
     background: none;
     color: var(--gray-500);
     font-family: 'Lora', serif;
-    font-size: 10.5px;
+    font-size: 8.5px;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 3px;
+    gap: 2px;
   }
-  .tab-bar button .icon { font-size: 17px; }
+  .tab-bar button .icon { font-size: 15px; }
   .tab-bar button.active { color: var(--blue-600); font-weight: 600; }
 
   .toast {
@@ -216,7 +248,7 @@
   <div id="school-select-screen" class="screen">
     <div class="center-screen">
       <div class="app-title" style="font-size:22px;">Which school are you at?</div>
-      <div class="tagline">We'll show the right lunch menu and principal notes for your school.</div>
+      <div class="tagline">We'll show the right lunch menu, principal notes, and map for your school.</div>
 
       <div class="school-form">
         <select class="input" id="school-select">
@@ -258,6 +290,46 @@
       <div id="cal-day-reminders"></div>
     </div>
 
+    <!-- Map tab -->
+    <div class="content tab-content" id="tab-map" style="display:none;">
+      <div class="section-title">School Map</div>
+      <div class="map-wrap">
+        <iframe id="school-map-frame" width="100%" height="320" style="border:0; display:block;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="map-caption" id="map-caption"></div>
+    </div>
+
+    <!-- Calculator tab -->
+    <div class="content tab-content" id="tab-calc" style="display:none;">
+      <div class="section-title">Calculator</div>
+      <div class="calc-display" id="calc-display">0</div>
+      <div class="calc-grid">
+        <button class="calc-btn calc-op" onclick="calcClear()">C</button>
+        <button class="calc-btn calc-op" onclick="calcSign()">±</button>
+        <button class="calc-btn calc-op" onclick="calcPercent()">%</button>
+        <button class="calc-btn calc-op" onclick="calcOperator('/')">÷</button>
+
+        <button class="calc-btn" onclick="calcNumber('7')">7</button>
+        <button class="calc-btn" onclick="calcNumber('8')">8</button>
+        <button class="calc-btn" onclick="calcNumber('9')">9</button>
+        <button class="calc-btn calc-op" onclick="calcOperator('*')">×</button>
+
+        <button class="calc-btn" onclick="calcNumber('4')">4</button>
+        <button class="calc-btn" onclick="calcNumber('5')">5</button>
+        <button class="calc-btn" onclick="calcNumber('6')">6</button>
+        <button class="calc-btn calc-op" onclick="calcOperator('-')">−</button>
+
+        <button class="calc-btn" onclick="calcNumber('1')">1</button>
+        <button class="calc-btn" onclick="calcNumber('2')">2</button>
+        <button class="calc-btn" onclick="calcNumber('3')">3</button>
+        <button class="calc-btn calc-op" onclick="calcOperator('+')">+</button>
+
+        <button class="calc-btn calc-zero" onclick="calcNumber('0')">0</button>
+        <button class="calc-btn" onclick="calcDot()">.</button>
+        <button class="calc-btn calc-equals" onclick="calcEquals()">=</button>
+      </div>
+    </div>
+
     <!-- School Updates tab -->
     <div class="content tab-content" id="tab-updates" style="display:none;">
       <div class="section-title">School Updates</div>
@@ -284,13 +356,19 @@
 
     <div class="tab-bar">
       <button class="active" id="tabbtn-reminders" onclick="showTab('reminders')">
-        <span class="icon">📝</span> Reminders
+        <span class="icon">📝</span> Notes
       </button>
       <button id="tabbtn-calendar" onclick="showTab('calendar')">
-        <span class="icon">📅</span> Calendar
+        <span class="icon">📅</span> Cal
+      </button>
+      <button id="tabbtn-map" onclick="showTab('map')">
+        <span class="icon">🗺️</span> Map
+      </button>
+      <button id="tabbtn-calc" onclick="showTab('calc')">
+        <span class="icon">🧮</span> Calc
       </button>
       <button id="tabbtn-updates" onclick="showTab('updates')">
-        <span class="icon">🏫</span> Updates
+        <span class="icon">🏫</span> Info
       </button>
       <button id="tabbtn-add" onclick="showTab('add')">
         <span class="icon">➕</span> Add
@@ -354,6 +432,7 @@
     document.getElementById('school-name-label').textContent = selectedSchool;
     renderReminders();
     renderSchoolUpdates();
+    renderMap();
     calendarViewDate = new Date();
     renderCalendar();
     showTab('reminders');
@@ -371,11 +450,12 @@
   }
 
   function showTab(name) {
-    ['reminders', 'calendar', 'updates', 'add'].forEach(t => {
+    ['reminders', 'calendar', 'map', 'calc', 'updates', 'add'].forEach(t => {
       document.getElementById('tab-' + t).style.display = (t === name) ? 'block' : 'none';
       document.getElementById('tabbtn-' + t).classList.toggle('active', t === name);
     });
     if (name === 'calendar') renderCalendar();
+    if (name === 'map') renderMap();
   }
 
   function renderReminders() {
@@ -399,6 +479,13 @@
     document.getElementById('update-lunch').textContent = data.lunch;
     document.getElementById('update-principal').textContent = data.principal;
     document.getElementById('update-date').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  }
+
+  function renderMap() {
+    if (!selectedSchool) return;
+    const query = encodeURIComponent(selectedSchool);
+    document.getElementById('school-map-frame').src = `https://www.google.com/maps?q=${query}&output=embed`;
+    document.getElementById('map-caption').textContent = selectedSchool;
   }
 
   function changeMonth(delta) {
@@ -485,6 +572,71 @@
     const div = document.createElement('div');
     div.textContent = str;
     return div.innerHTML;
+  }
+
+  /* Calculator */
+  let calcCurrent = '0';
+  let calcPrevious = null;
+  let calcOperatorVal = null;
+  let calcResetNext = false;
+
+  function calcUpdateDisplay() {
+    document.getElementById('calc-display').textContent = calcCurrent;
+  }
+
+  function calcNumber(n) {
+    if (calcResetNext) { calcCurrent = '0'; calcResetNext = false; }
+    calcCurrent = calcCurrent === '0' ? n : calcCurrent + n;
+    calcUpdateDisplay();
+  }
+
+  function calcDot() {
+    if (calcResetNext) { calcCurrent = '0'; calcResetNext = false; }
+    if (!calcCurrent.includes('.')) calcCurrent += '.';
+    calcUpdateDisplay();
+  }
+
+  function calcClear() {
+    calcCurrent = '0';
+    calcPrevious = null;
+    calcOperatorVal = null;
+    calcResetNext = false;
+    calcUpdateDisplay();
+  }
+
+  function calcSign() {
+    calcCurrent = String(parseFloat(calcCurrent) * -1);
+    calcUpdateDisplay();
+  }
+
+  function calcPercent() {
+    calcCurrent = String(parseFloat(calcCurrent) / 100);
+    calcUpdateDisplay();
+  }
+
+  function calcOperator(op) {
+    if (calcOperatorVal !== null && !calcResetNext) {
+      calcEquals();
+    }
+    calcPrevious = calcCurrent;
+    calcOperatorVal = op;
+    calcResetNext = true;
+  }
+
+  function calcEquals() {
+    if (calcOperatorVal === null || calcPrevious === null) return;
+    const a = parseFloat(calcPrevious);
+    const b = parseFloat(calcCurrent);
+    let result = b;
+    if (calcOperatorVal === '+') result = a + b;
+    else if (calcOperatorVal === '-') result = a - b;
+    else if (calcOperatorVal === '*') result = a * b;
+    else if (calcOperatorVal === '/') result = b === 0 ? 0 : a / b;
+    calcCurrent = String(result);
+    calcOperatorVal = null;
+    calcPrevious = null;
+    calcResetNext = true;
+    calcUpdateDisplay();
   }
 </script>
 
