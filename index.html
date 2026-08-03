@@ -40,8 +40,6 @@
   }
   .screen { flex: 1; display: none; flex-direction: column; }
   .screen.active { display: flex; }
-
-  /* Login + School select (centered full screens) */
   .center-screen {
     justify-content: center;
     align-items: center;
@@ -63,7 +61,6 @@
     background: var(--white);
     color: #1F2937;
   }
-  select.input { appearance: auto; }
   .btn-primary {
     background: var(--blue-600);
     color: white;
@@ -75,7 +72,6 @@
     cursor: pointer;
     width: 100%;
     font-family: 'Lora', serif;
-    transition: background 0.15s;
   }
   .btn-primary:hover { background: var(--blue-900); }
   .divider { display: flex; align-items: center; margin: 18px 0; color: #9CA3AF; }
@@ -100,8 +96,6 @@
   .btn-google:hover { background: #F9FAFB; }
   .login-error { color: #DC2626; font-size: 13px; margin: -4px 0 12px; text-align: left; width: 100%; display: none; }
   .login-form, .school-form { width: 100%; }
-
-  /* App shell */
   #app-shell { height: 100%; }
   .topbar {
     background: var(--blue-900);
@@ -121,15 +115,10 @@
   .card p { color: var(--gray-500); margin: 6px 0 8px; font-size: 13.5px; }
   .card .due { font-size: 12.5px; color: var(--blue-600); font-weight: 600; }
   .empty { color: var(--gray-500); font-size: 14px; text-align: center; padding: 30px 10px; }
-
   .update-card h3 { color: var(--blue-600); margin: 0 0 8px; font-size: 15px; }
   .update-card p { color: #374151; margin: 0; font-size: 14px; line-height: 1.5; }
   .update-date { color: var(--gray-500); font-size: 12.5px; margin-bottom: 16px; }
-
-  /* Add reminder form */
   textarea.input { resize: none; font-family: 'Lora', serif; }
-
-  /* Calendar */
   .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
   .cal-header span { font-weight: 700; color: var(--blue-900); font-size: 15px; }
   .cal-nav { background: none; border: none; font-size: 20px; color: var(--blue-600); cursor: pointer; padding: 0 10px; font-family: 'Lora', serif; }
@@ -141,39 +130,14 @@
   .cal-cell.selected { outline: 2px solid var(--blue-600); }
   .cal-cell .dot { position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; border-radius: 50%; background: var(--blue-600); }
   .cal-day-label { font-weight: 700; color: var(--blue-900); margin-bottom: 8px; font-size: 14px; }
-
-  /* Map */
-  .map-wrap { border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 12px; }
-  .map-caption { color: var(--gray-500); font-size: 12.5px; text-align: center; }
-
-  /* Calculator */
-  .calc-display {
-    background: var(--blue-900);
-    color: white;
-    font-size: 30px;
-    text-align: right;
-    padding: 20px 16px;
-    border-radius: 12px;
-    margin-bottom: 12px;
-    font-family: 'Lora', serif;
-    overflow-x: auto;
-    white-space: nowrap;
-  }
-  .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .calc-btn {
-    background: var(--white);
-    border: 1px solid var(--gray-300);
-    border-radius: 10px;
-    padding: 16px 0;
-    font-size: 17px;
-    cursor: pointer;
-    font-family: 'Lora', serif;
-    color: #1F2937;
-  }
-  .calc-btn.calc-op { background: var(--blue-100); color: var(--blue-900); font-weight: 600; }
-  .calc-btn.calc-equals { background: var(--blue-600); color: white; font-weight: 700; }
-  .calc-btn.calc-zero { grid-column: span 2; }
-
+  .map-wrap { border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 12px; background: var(--white); padding: 12px; }
+  .map-caption { color: var(--gray-500); font-size: 12.5px; text-align: center; margin-top: 8px; }
+  .school-map-box { position: relative; width: 100%; height: 320px; background: #F8FBFF; border: 1px solid #D6E4FF; border-radius: 10px; overflow: hidden; }
+  .school-map-box .building { position: absolute; background: #BFDBFE; border: 2px solid var(--blue-600); border-radius: 10px; color: var(--blue-900); font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 4px; }
+  .school-map-box .hall { position: absolute; background: #E0F2FE; border: 1px dashed #60A5FA; border-radius: 8px; color: #1D4ED8; font-size: 11px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 4px; }
+  .school-map-box .pin { position: absolute; width: 18px; height: 18px; background: #DC2626; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 2px 4px rgba(0,0,0,0.18); }
+  .school-map-box .pin::after { content: ''; position: absolute; width: 8px; height: 8px; background: white; border-radius: 50%; top: 5px; left: 5px; }
+  .map-note { color: var(--gray-500); font-size: 12px; text-align: center; margin-top: 10px; }
   .tab-bar {
     display: flex;
     background: var(--white);
@@ -186,7 +150,7 @@
     background: none;
     color: var(--gray-500);
     font-family: 'Lora', serif;
-    font-size: 8.5px;
+    font-size: 9px;
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -195,7 +159,6 @@
   }
   .tab-bar button .icon { font-size: 15px; }
   .tab-bar button.active { color: var(--blue-600); font-weight: 600; }
-
   .toast {
     position: absolute;
     bottom: 90px;
@@ -214,23 +177,17 @@
 </style>
 </head>
 <body>
-
 <div class="phone" style="position: relative;">
-
-  <!-- LOGIN SCREEN -->
   <div id="login-screen" class="screen active">
     <div class="center-screen">
       <div class="app-title">School Reminders 🏆</div>
       <div class="tagline">Your reminders, safely in one place.</div>
-
       <div class="login-form">
         <div class="login-error" id="login-error">Incorrect email or password.</div>
         <input class="input" type="email" id="email" placeholder="Email" value="ms.rivera@example.edu">
         <input class="input" type="password" id="password" placeholder="Password" value="••••••••">
         <button class="btn-primary" onclick="login()">Log In</button>
-
         <div class="divider"><div class="line"></div><span>or</span><div class="line"></div></div>
-
         <button class="btn-google" onclick="login()">
           <svg width="16" height="16" viewBox="0 0 48 48">
             <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.9 32.4 29.4 35.5 24 35.5c-6.9 0-12.5-5.6-12.5-12.5S17.1 10.5 24 10.5c3.1 0 5.9 1.1 8.1 3l6-6C34.6 4.1 29.6 2 24 2 11.9 2 2 11.9 2 24s9.9 22 22 22 22-9.9 22-22c0-1.3-.1-2.7-.4-3.5z"/>
@@ -243,21 +200,16 @@
       </div>
     </div>
   </div>
-
-  <!-- SCHOOL SELECT SCREEN -->
   <div id="school-select-screen" class="screen">
     <div class="center-screen">
       <div class="app-title" style="font-size:22px;">Which school are you at?</div>
       <div class="tagline">We'll show the right lunch menu, principal notes, and map for your school.</div>
-
       <div class="school-form">
         <input class="input" type="text" id="school-input" placeholder="Type your school's name" autocomplete="off">
         <button class="btn-primary" onclick="continueToApp()">Continue</button>
       </div>
     </div>
   </div>
-
-  <!-- APP SHELL -->
   <div id="app-shell" class="screen">
     <div class="topbar">
       <div>
@@ -266,14 +218,10 @@
       </div>
       <button class="logout-link" onclick="logout()">Log out</button>
     </div>
-
-    <!-- Reminders tab -->
     <div class="content tab-content" id="tab-reminders">
       <div class="section-title">My Reminders</div>
       <div id="reminders-list"></div>
     </div>
-
-    <!-- Calendar tab -->
     <div class="content tab-content" id="tab-calendar" style="display:none;">
       <div class="section-title">Calendar</div>
       <div class="cal-header">
@@ -284,48 +232,27 @@
       <div class="cal-grid" id="cal-grid"></div>
       <div id="cal-day-reminders"></div>
     </div>
-
-    <!-- Map tab -->
     <div class="content tab-content" id="tab-map" style="display:none;">
       <div class="section-title">School Map</div>
       <div class="map-wrap">
-        <iframe id="school-map-frame" width="100%" height="320" style="border:0; display:block;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-      <div class="map-caption" id="map-caption"></div>
-    </div>
-
-    <!-- Calculator tab -->
-    <div class="content tab-content" id="tab-calc" style="display:none;">
-      <div class="section-title">Calculator</div>
-      <div class="calc-display" id="calc-display">0</div>
-      <div class="calc-grid">
-        <button class="calc-btn calc-op" onclick="calcClear()">C</button>
-        <button class="calc-btn calc-op" onclick="calcSign()">±</button>
-        <button class="calc-btn calc-op" onclick="calcPercent()">%</button>
-        <button class="calc-btn calc-op" onclick="calcOperator('/')">÷</button>
-
-        <button class="calc-btn" onclick="calcNumber('7')">7</button>
-        <button class="calc-btn" onclick="calcNumber('8')">8</button>
-        <button class="calc-btn" onclick="calcNumber('9')">9</button>
-        <button class="calc-btn calc-op" onclick="calcOperator('*')">×</button>
-
-        <button class="calc-btn" onclick="calcNumber('4')">4</button>
-        <button class="calc-btn" onclick="calcNumber('5')">5</button>
-        <button class="calc-btn" onclick="calcNumber('6')">6</button>
-        <button class="calc-btn calc-op" onclick="calcOperator('-')">−</button>
-
-        <button class="calc-btn" onclick="calcNumber('1')">1</button>
-        <button class="calc-btn" onclick="calcNumber('2')">2</button>
-        <button class="calc-btn" onclick="calcNumber('3')">3</button>
-        <button class="calc-btn calc-op" onclick="calcOperator('+')">+</button>
-
-        <button class="calc-btn calc-zero" onclick="calcNumber('0')">0</button>
-        <button class="calc-btn" onclick="calcDot()">.</button>
-        <button class="calc-btn calc-equals" onclick="calcEquals()">=</button>
+        <div class="school-map-box">
+          <div class="building" style="left: 10px; top: 12px; width: 84px; height: 52px;">Front Office</div>
+          <div class="building" style="left: 108px; top: 12px; width: 96px; height: 52px;">Principal's Office</div>
+          <div class="building" style="right: 10px; top: 12px; width: 94px; height: 52px;">Library</div>
+          <div class="hall" style="left: 18px; top: 82px; width: 286px; height: 32px;">Main Hallway</div>
+          <div class="building" style="left: 10px; top: 132px; width: 90px; height: 60px;">Classroom A</div>
+          <div class="building" style="left: 112px; top: 132px; width: 90px; height: 60px;">Classroom B</div>
+          <div class="building" style="right: 10px; top: 132px; width: 90px; height: 60px;">Nurse</div>
+          <div class="hall" style="left: 18px; top: 210px; width: 286px; height: 28px;">South Hall</div>
+          <div class="building" style="left: 10px; bottom: 12px; width: 120px; height: 58px;">Cafeteria</div>
+          <div class="building" style="left: 142px; bottom: 12px; width: 82px; height: 58px;">Gym</div>
+          <div class="building" style="right: 10px; bottom: 12px; width: 90px; height: 58px;">Art Room</div>
+          <div class="pin" style="left: 146px; top: 28px;"></div>
+        </div>
+        <div class="map-caption" id="map-caption"></div>
+        <div class="map-note">Indoor preview map centered on the principal's office.</div>
       </div>
     </div>
-
-    <!-- School Updates tab -->
     <div class="content tab-content" id="tab-updates" style="display:none;">
       <div class="section-title">School Updates</div>
       <div class="update-date" id="update-date"></div>
@@ -339,8 +266,6 @@
       </div>
       <button class="logout-link" onclick="changeSchool()">Not your school? Change it</button>
     </div>
-
-    <!-- Add tab -->
     <div class="content tab-content" id="tab-add" style="display:none;">
       <div class="section-title">New Reminder</div>
       <input class="input" id="new-title" placeholder="Title">
@@ -348,62 +273,40 @@
       <input class="input" id="new-date" type="date">
       <button class="btn-primary" onclick="addReminder()">Save Reminder</button>
     </div>
-
     <div class="tab-bar">
-      <button class="active" id="tabbtn-reminders" onclick="showTab('reminders')">
-        <span class="icon">📝</span> Notes
-      </button>
-      <button id="tabbtn-calendar" onclick="showTab('calendar')">
-        <span class="icon">📅</span> Cal
-      </button>
-      <button id="tabbtn-map" onclick="showTab('map')">
-        <span class="icon">🗺️</span> Map
-      </button>
-      <button id="tabbtn-calc" onclick="showTab('calc')">
-        <span class="icon">🧮</span> Calc
-      </button>
-      <button id="tabbtn-updates" onclick="showTab('updates')">
-        <span class="icon">🏫</span> Info
-      </button>
-      <button id="tabbtn-add" onclick="showTab('add')">
-        <span class="icon">➕</span> Add
-      </button>
+      <button class="active" id="tabbtn-reminders" onclick="showTab('reminders')"><span class="icon">📝</span> Notes</button>
+      <button id="tabbtn-calendar" onclick="showTab('calendar')"><span class="icon">📅</span> Cal</button>
+      <button id="tabbtn-map" onclick="showTab('map')"><span class="icon">🗺️</span> Map</button>
+      <button id="tabbtn-updates" onclick="showTab('updates')"><span class="icon">🏫</span> Info</button>
+      <button id="tabbtn-add" onclick="showTab('add')"><span class="icon">➕</span> Add</button>
     </div>
   </div>
-
   <div class="toast" id="toast">Reminder saved</div>
 </div>
-
 <script>
   const sampleLunch = "Grilled chicken sandwich, garden salad, steamed green beans, and a fresh fruit cup.";
   const samplePrincipal = "Report cards go home this Friday. Staff meeting moved to 3:30 PM in the library. Thanks for a great week!";
-
   let selectedSchool = null;
   let calendarViewDate = new Date();
   let selectedCalDate = null;
-
   function formatISO(d) {
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
-
   function addDays(base, n) {
     const d = new Date(base);
     d.setDate(d.getDate() + n);
     return formatISO(d);
   }
-
   let reminders = [
     { title: "Submit field trip permission slips", notes: "Collect from all students before Friday", dueDate: addDays(new Date(), 2) },
     { title: "Parent-teacher conferences", notes: "Prep folders for 3rd period", dueDate: addDays(new Date(), 6) },
     { title: "Order art supplies", notes: "Construction paper and glue sticks running low", dueDate: addDays(new Date(), 4) },
   ];
-
   function login() {
     document.getElementById('login-error').style.display = 'none';
     document.getElementById('login-screen').classList.remove('active');
     document.getElementById('school-select-screen').classList.add('active');
   }
-
   function continueToApp() {
     const val = document.getElementById('school-input').value.trim();
     if (!val) { document.getElementById('school-input').focus(); return; }
@@ -418,28 +321,22 @@
     renderCalendar();
     showTab('reminders');
   }
-
   function changeSchool() {
     document.getElementById('school-input').value = selectedSchool || '';
     document.getElementById('app-shell').classList.remove('active');
     document.getElementById('school-select-screen').classList.add('active');
   }
-
   function logout() {
     document.getElementById('app-shell').classList.remove('active');
     document.getElementById('login-screen').classList.add('active');
     showTab('reminders');
   }
-
   function showTab(name) {
-    ['reminders', 'calendar', 'map', 'calc', 'updates', 'add'].forEach(t => {
+    ['reminders', 'calendar', 'map', 'updates', 'add'].forEach(t => {
       document.getElementById('tab-' + t).style.display = (t === name) ? 'block' : 'none';
       document.getElementById('tabbtn-' + t).classList.toggle('active', t === name);
     });
-    if (name === 'calendar') renderCalendar();
-    if (name === 'map') renderMap();
   }
-
   function renderReminders() {
     const list = document.getElementById('reminders-list');
     if (reminders.length === 0) {
@@ -455,40 +352,29 @@
       </div>
     `).join('');
   }
-
   function renderSchoolUpdates() {
-    document.getElementById('update-lunch-title').textContent = `🍽️ Today's Lunch — ${selectedSchool}`;
-    document.getElementById('update-principal-title').textContent = `📋 Principal's Message — ${selectedSchool}`;
+    document.getElementById('update-lunch-title').textContent = `🍽️ Today's Lunch - ${selectedSchool}`;
+    document.getElementById('update-principal-title').textContent = `📋 Principal's Message - ${selectedSchool}`;
     document.getElementById('update-lunch').textContent = sampleLunch;
     document.getElementById('update-principal').textContent = samplePrincipal;
     document.getElementById('update-date').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
   }
-
   function renderMap() {
-    if (!selectedSchool) return;
-    const query = encodeURIComponent(selectedSchool);
-    document.getElementById('school-map-frame').src = `https://www.google.com/maps?q=${query}&output=embed`;
     document.getElementById('map-caption').textContent = selectedSchool;
   }
-
   function changeMonth(delta) {
     calendarViewDate.setMonth(calendarViewDate.getMonth() + delta);
     renderCalendar();
   }
-
   function renderCalendar() {
     const year = calendarViewDate.getFullYear();
     const month = calendarViewDate.getMonth();
     document.getElementById('cal-month-label').textContent = calendarViewDate.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
-
     const firstDayIndex = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const todayStr = formatISO(new Date());
-
     let html = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => `<div class="cal-dow">${d}</div>`).join('');
-    for (let i = 0; i < firstDayIndex; i++) {
-      html += '<div class="cal-cell empty-cell"></div>';
-    }
+    for (let i = 0; i < firstDayIndex; i++) html += '<div class="cal-cell empty-cell"></div>';
     for (let d = 1; d <= daysInMonth; d++) {
       const dateStr = formatISO(new Date(year, month, d));
       const hasReminder = reminders.some(r => r.dueDate === dateStr);
@@ -498,19 +384,13 @@
       html += `<div class="${classes.join(' ')}" onclick="selectCalDay('${dateStr}')">${d}${hasReminder ? '<span class="dot"></span>' : ''}</div>`;
     }
     document.getElementById('cal-grid').innerHTML = html;
-
-    if (selectedCalDate) {
-      showDayReminders(selectedCalDate);
-    } else {
-      document.getElementById('cal-day-reminders').innerHTML = '<div class="empty">Tap a date to see what\'s due.</div>';
-    }
+    if (selectedCalDate) showDayReminders(selectedCalDate);
+    else document.getElementById('cal-day-reminders').innerHTML = '<div class="empty">Tap a date to see what\'s due.</div>';
   }
-
   function selectCalDay(dateStr) {
     selectedCalDate = dateStr;
     renderCalendar();
   }
-
   function showDayReminders(dateStr) {
     const dayReminders = reminders.filter(r => r.dueDate === dateStr);
     const box = document.getElementById('cal-day-reminders');
@@ -523,7 +403,6 @@
       `).join('');
     }
   }
-
   function addReminder() {
     const title = document.getElementById('new-title').value.trim();
     const notes = document.getElementById('new-notes').value.trim();
@@ -538,90 +417,21 @@
     showTab('reminders');
     showToast('Reminder saved');
   }
-
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg;
     t.classList.add('show');
     setTimeout(() => t.classList.remove('show'), 1800);
   }
-
   function formatDate(iso) {
     const d = new Date(iso + 'T00:00:00');
     return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
   }
-
   function escapeHtml(str) {
     const div = document.createElement('div');
     div.textContent = str;
     return div.innerHTML;
   }
-
-  /* Calculator */
-  let calcCurrent = '0';
-  let calcPrevious = null;
-  let calcOperatorVal = null;
-  let calcResetNext = false;
-
-  function calcUpdateDisplay() {
-    document.getElementById('calc-display').textContent = calcCurrent;
-  }
-
-  function calcNumber(n) {
-    if (calcResetNext) { calcCurrent = '0'; calcResetNext = false; }
-    calcCurrent = calcCurrent === '0' ? n : calcCurrent + n;
-    calcUpdateDisplay();
-  }
-
-  function calcDot() {
-    if (calcResetNext) { calcCurrent = '0'; calcResetNext = false; }
-    if (!calcCurrent.includes('.')) calcCurrent += '.';
-    calcUpdateDisplay();
-  }
-
-  function calcClear() {
-    calcCurrent = '0';
-    calcPrevious = null;
-    calcOperatorVal = null;
-    calcResetNext = false;
-    calcUpdateDisplay();
-  }
-
-  function calcSign() {
-    calcCurrent = String(parseFloat(calcCurrent) * -1);
-    calcUpdateDisplay();
-  }
-
-  function calcPercent() {
-    calcCurrent = String(parseFloat(calcCurrent) / 100);
-    calcUpdateDisplay();
-  }
-
-  function calcOperator(op) {
-    if (calcOperatorVal !== null && !calcResetNext) {
-      calcEquals();
-    }
-    calcPrevious = calcCurrent;
-    calcOperatorVal = op;
-    calcResetNext = true;
-  }
-
-  function calcEquals() {
-    if (calcOperatorVal === null || calcPrevious === null) return;
-    const a = parseFloat(calcPrevious);
-    const b = parseFloat(calcCurrent);
-    let result = b;
-    if (calcOperatorVal === '+') result = a + b;
-    else if (calcOperatorVal === '-') result = a - b;
-    else if (calcOperatorVal === '*') result = a * b;
-    else if (calcOperatorVal === '/') result = b === 0 ? 0 : a / b;
-    calcCurrent = String(result);
-    calcOperatorVal = null;
-    calcPrevious = null;
-    calcResetNext = true;
-    calcUpdateDisplay();
-  }
 </script>
-
 </body>
 </html>
